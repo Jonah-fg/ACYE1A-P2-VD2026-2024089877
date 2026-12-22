@@ -1,4 +1,5 @@
-.section .data
+.section
+.data
 
 hex_digits:
     .ascii "0123456789ABCDEF"
@@ -356,7 +357,7 @@ _start:
     add w3, w3, w4
     ldr x2, =offset_pixeles
     ldr w4, [x2]
-    add w3, w3, w4 //offset total desde buffer
+    add w3, w3, w4 //offset total dese buffer
 
     add x4, x21, x3  
 
@@ -379,3 +380,174 @@ _start:
 
     mov x0, #0
     b exit
+
+
+
+//Helpers
+
+
+//rint_hex_byte:imprime w0 como 2 hex chars
+print_hex_byte:
+    sub sp, sp, #16
+    ldr x1, =hex_digits
+
+    lsr w2, w0, #4
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #0]
+
+    and w2, w0, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #1]
+
+    mov x0, #1
+    mov x1, sp
+    mov x2, #2
+    mov x8, #64
+    svc #0
+
+    add sp, sp, #16
+    ret
+
+//print_hex_word: imprme w0 32 bits como 8 hex chars
+print_hex_word:
+    sub sp, sp, #16
+    ldr x1, =hex_digits
+
+    lsr w2, w0, #28
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #0]
+
+    lsr w2, w0, #24
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #1]
+
+    lsr w2, w0, #20
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #2]
+
+    lsr w2, w0, #16
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #3]
+
+    lsr w2, w0, #12
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #4]
+
+    lsr w2, w0, #8
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #5]
+
+    lsr w2, w0, #4
+    and w2, w2, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #6]
+
+    and w2, w0, #0xF
+    ldrb w3, [x1, x2]
+    strb w3, [sp, #7]
+
+    mov x0, #1
+    mov x1, sp
+    mov x2, #8
+    mov x8, #64
+    svc #0
+
+    add sp, sp, #16
+    ret
+
+print_newline:
+    mov x0, #1
+    ldr x1, =nl_char
+    mov x2, #1
+    mov x8, #64
+    svc #0
+    ret
+
+print_space:
+    mov x0, #1
+    ldr x1, =space_char
+    mov x2, #1
+    mov x8, #64
+    svc #0
+    ret
+
+
+//ERRORES
+
+error_uso:
+    ldr x1, =msg_uso
+    ldr x2, =len_uso
+    b print_error
+
+error_ruta:
+    ldr x1, =msg_err_ruta
+    ldr x2, =len_err_ruta
+    b print_error
+
+error_open:
+    ldr x1, =msg_err_open
+    ldr x2, =len_err_open
+    b print_error
+
+error_read:
+    ldr x1, =msg_err_read
+    ldr x2, =len_err_read
+    b print_error
+
+error_firma:
+    ldr x1, =msg_err_firma
+    ldr x2, =len_err_firma
+    b print_error
+
+error_bpp:
+    ldr x1, =msg_err_bpp
+    ldr x2, =len_err_bpp
+    b print_error
+
+error_comp:
+    ldr x1, =msg_err_comp
+    ldr x2, =len_err_comp
+    b print_error
+
+error_dim:
+    ldr x1, =msg_err_dim
+    ldr x2, =len_err_dim
+    b print_error
+
+error_offset:
+    ldr x1, =msg_err_offset
+    ldr x2, =len_err_offset
+    b print_error
+
+error_mmap:
+    ldr x1, =msg_err_mmap
+    ldr x2, =len_err_mmap
+    b print_error
+
+error_read_full:
+    ldr x1, =msg_err_read_full
+    ldr x2, =len_err_read_full
+    b print_error
+
+error_size:
+    ldr x1, =msg_err_size
+    ldr x2, =len_err_size
+    b print_error
+
+print_error:
+    mov x0, #1
+    mov x8, #64
+    svc #0
+    mov x0, #1
+    b exit
+
+exit:
+    mov x8, #93
+    svc #0
