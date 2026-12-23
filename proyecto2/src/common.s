@@ -119,8 +119,7 @@ msg_archivo:
 
 
 //Variables compartidas .bss
-.section 
-.bss
+.section .bss
 .balign 8
 
 .global cabecera
@@ -155,15 +154,17 @@ tam_archivo:
 ruta_bmp:
     .skip 8
 
+.global ruta_salida
+ruta_salida:
+    .skip 8
+
 .global buf_bmp
 buf_bmp:
     .skip 8
 
 //==============================================================================
 
-.section 
-.text
-
+.section .text
 //print_hex_byte: imprime w0 como 2 hex chars
 
 .global print_hex_byte
@@ -241,6 +242,7 @@ print_hex_word:
     mov x2, #8
     mov x8, #64
     svc #0
+    
     add sp, sp, #16
     ret
 
@@ -369,6 +371,11 @@ error_write:
 
 .global inicio_bmp
 inicio_bmp:
+
+    stp x29, x30, [sp, #-48]!
+    stp x19, x20, [sp, #16]
+    stp x21, x22, [sp, #32]
+
     //guardado de la ruta
     ldr x2, =ruta_bmp
     str x1, [x2]
@@ -496,6 +503,10 @@ inicio_bmp:
     mov x0, x19
     mov x8, #57
     svc #0
+
+    ldp x21, x22, [sp, #32]
+    ldp x19, x20, [sp, #16]
+    ldp x29, x30, [sp], #48
     ret
 
 
@@ -503,12 +514,15 @@ inicio_bmp:
 
 .global guardar_bmp
 guardar_bmp:
+    stp x29, x30, [sp, -48]!
+    stp x19, x22, [sp, #16]
+    mov x22, x0 //x22 = ruta salida 
+    
     //formula openat(AT_FDCWD, ruta_bmp, O_WRONLY, 0)
-    mov x0, #-100
-    ldr x1, =ruta_bmp
-    ldr x1, [x1]
-    mov x2, #1
-    mov x3, #0
+    mov x0, -100
+    mov x1, x22
+    mov x2, #0x241 //O_WRONLY(1), O_CREAT(0x40), O_TRUNC(0x200)
+    mov x3, #0644 //los permisos rw-r--r--
     mov x8, #56
     svc #0
     cmp x0, #0
@@ -520,11 +534,11 @@ guardar_bmp:
     ldr x1, =buf_bmp
     ldr x1, [x1]
     ldr x2, =tam_archivo
-    ldr x2, [x2]
+    ldr w2, [x2] //32 bits, zero-extnded
     mov x8, #64
     svc #0
     ldr x2, =tam_archivo
-    ldr x2, [x2]
+    ldr w2, [x2]           
     cmp x0, x2
     b.ne error_write
 
@@ -532,4 +546,6 @@ guardar_bmp:
     mov x8, #57
     svc #0
 
+    ldp x19, x22, [sp, #16]
+    ldp x29, x30, [sp], #48
     ret

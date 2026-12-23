@@ -385,7 +385,6 @@ _start:
 
 //Helpers
 
-
 //rint_hex_byte:imprime w0 como 2 hex chars
 print_hex_byte:
     sub sp, sp, #16
