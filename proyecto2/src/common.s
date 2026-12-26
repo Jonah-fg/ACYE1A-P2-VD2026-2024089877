@@ -549,3 +549,36 @@ guardar_bmp:
     ldp x19, x22, [sp, #16]
     ldp x29, x30, [sp], #48
     ret
+
+
+//imprime string x1 (len x2) a stdout
+.global write_str
+write_str:
+    mov x0, #1
+    mov x8, #64
+    svc #0
+    ret
+
+.global print_dec
+print_dec:
+    sub sp, sp, #32
+    mov x9, sp
+    add x9, x9, #30         // puntero al último byte del buffer
+    mov w10, #10            // divisor
+.Lpd_loop:
+    udiv w2, w0, w10        // w2 = w0 / 10
+    msub w3, w2, w10, w0    // w3 = w0 - w2*10 = residuo
+    add w3, w3, #'0'        // a ASCII
+    strb w3, [x9]
+    sub x9, x9, #1
+    mov w0, w2
+    cbnz w0, .Lpd_loop
+    add x9, x9, #1          // apuntar al primer dígito
+    add x10, sp, #31
+    sub x2, x10, x9         // longitud
+    mov x1, x9
+    mov x0, #1
+    mov x8, #64
+    svc #0
+    add sp, sp, #32
+    ret
