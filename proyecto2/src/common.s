@@ -162,6 +162,11 @@ ruta_salida:
 buf_bmp:
     .skip 8
 
+.balign 16
+.global imagen_buf
+imagen_buf:
+    .skip 16777216
+
 //==============================================================================
 
 .section .text
@@ -468,19 +473,10 @@ inicio_bmp:
     ldr x2, =tam_archivo
     str w0, [x2]
 
-    //mmap
-    mov x20, x0
-    mov x0, #0
-    mov x1, x20
-    mov x2, #3
-    mov x3, #0x22
-    mov x4, #-1
-    mov x5, #0
-    mov x8, #222
-    svc #0
-    cmp x0, #0
-    b.lt error_mmap
-    mov x21, x0
+    mov w20, w0  
+
+    //buffer estatico de 16 MiB en .bss
+    ldr x21, =imagen_buf
     ldr x2, =buf_bmp
     str x21, [x2]
 
@@ -563,22 +559,97 @@ write_str:
 print_dec:
     sub sp, sp, #32
     mov x9, sp
-    add x9, x9, #30         // puntero al último byte del buffer
+    add x9, x9, #30         //puntero al último byte del buffer
     mov w10, #10            // divisor
 .Lpd_loop:
     udiv w2, w0, w10        // w2 = w0 / 10
     msub w3, w2, w10, w0    // w3 = w0 - w2*10 = residuo
-    add w3, w3, #'0'        // a ASCII
+    add w3, w3, #'0'        //a ASCII
     strb w3, [x9]
     sub x9, x9, #1
     mov w0, w2
     cbnz w0, .Lpd_loop
-    add x9, x9, #1          // apuntar al primer dígito
+    add x9, x9, #1          //apuntar al primer dígito
     add x10, sp, #31
-    sub x2, x10, x9         // longitud
+    sub x2, x10, x9         //longitud
     mov x1, x9
     mov x0, #1
     mov x8, #64
     svc #0
     add sp, sp, #32
     ret
+
+//---------------------------------------------------------------------------------
+//adiciones para Fase 6
+
+.section .bss
+.balign 8
+
+.global msg_buf
+msg_buf:
+    .skip 4096
+
+.global fname_buf
+fname_buf:
+    .skip 512
+
+.global choice_buf
+choice_buf:
+    .skip 16
+
+.section .text
+
+
+//leer_linea: lee una linea de stdin al buffer x0
+//retorna w0=longitud (sin el newline)
+.global leer_linea
+leer_linea:
+    stp x29, x30, [sp, #-32]!
+    stp x19, x20, [sp, #16]
+
+    mov x19, x0 //buffer dest
+    mov w20, w1 //maxlen
+
+    mov x0, #0 //stdin
+    mov x1, x19
+    sub x2, x20, #1 //maxlen-1
+    mov x8, #63              
+    svc #0
+
+    cmp x0, #0
+    b.le .Lrl_vacio
+
+    mov w20, w0 //bytes leidos
+    mov w2, #0
+
+.Lrl_scan:
+    cmp w2, w20
+    b.ge .Lrl_no_nl
+    ldrb w3, [x19, x2]
+    cmp w3, #10           
+    b.eq .Lrl_nl
+    add w2, w2, #1
+    b .Lrl_scan
+
+.Lrl_nl:
+    mov w3, #0
+    strb w3, [x19, x2]
+    mov w0, w2
+    b .Lrl_end
+
+.Lrl_no_nl:
+    mov w3, #0
+    strb w3, [x19, x20]
+    mov w0, w20
+    b .Lrl_end
+
+.Lrl_vacio:
+    mov w3, #0
+    strb w3, [x19]
+    mov w0, #0
+
+.Lrl_end:
+    ldp x19, x20, [sp, #16]
+    ldp x29, x30, [sp], #32
+    ret
+

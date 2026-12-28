@@ -53,7 +53,7 @@ matriz_size:
 .global _start
 
 _start:
-    ldr x0, [sp]  // argc
+    ldr x0, [sp]  //argc
     cmp x0, #2
     b.lt error_uso  // si argc < 2, error de uso o eso creo xd
 
