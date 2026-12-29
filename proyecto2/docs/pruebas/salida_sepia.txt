@@ -1,0 +1,122 @@
+Script iniciado en 2026-12-27 13:59:24-06:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="160" LINES="21"]
+[?2004h]0;jonathan@jonathan-Katana-GF66-12UGSOK: ~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[01;32mjonathan@jonathan-Katana-GF66-12UGSOK[00m:[01;34m~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[00m$ [7mqemu-aarch64 ./build/main[27mqemu-aarch64 ./build/main
+[?2004l
+Ingrese la ruta absoluta del archivo BMP: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/imagen.bmp
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 2 1
+Ingrese el nombre del archivo de salida: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/tmp_sepia.bmp
+
+===== PIXEL 0 (primeros 24 bits) =====
+Original R = 255
+Original G = 255
+Original B = 255
+Canal R' (K1=402, K2=787, K3=194):
+  S = K1*R + K2*G + K3*B = 352665
+  S + 512 = 353177
+  C = (S + 512) >> 10 = 344
+  Valor saturado = 255
+Resultado R' = 255
+Canal G' (K1=357, K2=702, K3=172):
+  S = K1*R + K2*G + K3*B = 313905
+  S + 512 = 314417
+  C = (S + 512) >> 10 = 307
+  Valor saturado = 255
+Resultado G' = 255
+Canal B' (K1=279, K2=547, K3=134):
+  S = K1*R + K2*G + K3*B = 244800
+  S + 512 = 245312
+  C = (S + 512) >> 10 = 239
+  Valor saturado = 239
+Resultado B' = 239
+Archivo sepia guardado.
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 6
+Saliendo...
+[?2004h]0;jonathan@jonathan-Katana-GF66-12UGSOK: ~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[01;32mjonathan@jonathan-Katana-GF66-12UGSOK[00m:[01;34m~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[00m$ [7mqemu-aarch64 ./build/main[27mqemu-aarch64 ./build/main
+[?2004l
+Ingrese la ruta absoluta del archivo BMP: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/imagen.bmp
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 2
+Ingrese el nombre del archivo de salida: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/tmp_gris.bmp
+
+===== PIXEL 0 (primeros 24 bits) =====
+Original R = 255
+Original G = 255
+Original B = 255
+Canal Y (K1=306, K2=601, K3=117):
+  S = K1*R + K2*G + K3*B = 261120
+  S + 512 = 261632
+  C = (S + 512) >> 10 = 255
+  Valor saturado = 255
+Resultado R'=G'=B' = 255
+Archivo escala de grises guadado.
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 6
+Saliendo...
+[?2004h]0;jonathan@jonathan-Katana-GF66-12UGSOK: ~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[01;32mjonathan@jonathan-Katana-GF66-12UGSOK[00m:[01;34m~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[00m$ er[Kxit
+[?2004l
+exit
+
+Script terminado en 2026-12-27 15:00:45-06:00 [CÓDIGO_SALIDA_ORDEN="0"]
+
+================================================================
+COMPARACION ENTERO vs PUNTO FLOTANTE
+Pixel: BLANCO PURO (R=255, G=255, B=255)
+================================================================
+
+SEPIA
+-----
+Canal    Float (pre-sat)    Entero (pre-sat)    Resulftado inal
+R'       344.655 -> 344     344                 255 (saturado)
+G'       306.045 -> 306     307                 255 (saturado)
+B'       238.935 -> 238     239                 239 vs 238 -> dif. 1
+
+GRIS
+----
+Y        255.000 -> 255     255                 255
+
+================================================================
+ANALISIS
+================================================================
+- R' sepia: coincide exactamernte (344 en ambos).
+- G' sepia: float 306, enteo 307. Difieren en 1 pre-saturacion,
+  pero ambos saturan a 255 -> resultado final identico.
+- B' sepia: float 238, entero 239. Difieren en 1 (post-saturacion).
+- Y gris: coincide exactamente (255 en ambos).
+- Diferencias vienen de redondear los coeficientes al escalar por 1024
+  (ej: 0.349*1024 = 357.376 -> 357). Error de ~0.5/1024 por coeficiente.
+- El PDF dice: "cada coeficiente entero se obtiene redondeando al entero
+  mas cercano". Por eso se espera diferencia de <=1 unidad.
+================================================================

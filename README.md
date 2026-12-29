@@ -5,14 +5,14 @@
 **Estudiante:** Jonathan — Carnet: 2024089877  
 **Repositorio:** ACYE1A-P2-VD2026-2024089877
 
-## 1. Descripción
+## 1.Descripción
 
 Aplicación en ensamblador ARM64 para Linux que procesa imágenes BMP de 24 bits:
 aplica filtros sepia, escala de grises y negativo, y oculta/extrae mensajes
 mediante esteganografía LSB. Todo se realiza con aritmética entera, llamadas
 al sistema Linux y sin librerías externas de C.
 
-## 2. Arquitectura modular
+## 2.arquitectura modular
 
 | Archivo | Responsabilidad |
 |---|---|
@@ -21,11 +21,11 @@ al sistema Linux y sin librerías externas de C.
 | `src/esteganografia.s` | Ocultar y extraer mensaje LSB con validación de capacidad |
 | `src/main.s` | Menú principal de 6 opciones y control de flujo |
 
-## 3. Formato BMP 24 bits
+## 3. Formao BMP 24 bits
 
 - Cabecera de archivo: 14 bytes (`BITMAPFILEHEADER`)
 - Cabecera de información: 40 bytes (`BITMAPINFOHEADER`)
-- Offset de píxeles: campo `0x0A` (normalmente 54)
+- Offset de píxles: campo `0x0A` (normalmente 54)
 - Cada píxel: 3 bytes en orden **B, G, R**
 - `stride = 4 * floor((ancho*3 + 3) / 4)`
 - `tam_matriz = stride * alto`
@@ -35,7 +35,7 @@ Validaciones: firma `BM`, bpp 24, compresión 0, ancho/alto > 0.
 
 ## 4. Filtros de color
 
-Factor de escala 1024. Por canal:
+Factor de escala 1024. Por caal:
 
 1. `S = K1*R + K2*G + K3*B`
 2. `S + 512`
@@ -48,9 +48,9 @@ Matrices:
 - Gris: `[306,601,117]` en las 3 filas
 - Negativo: `canal XOR 0xFF`
 
-## 5. Esteganografía LSB
+## 5.Esteganografía LSB
 
-- 1 carácter ASCII = 8 bytes de color.
+- 1 carcter ASCII = 8 bytes de color.
 - Se escribe bit 0 → bit 7 de cada carácter.
 - Terminador `0x00`.
 - Capacidad: `(longitud + 1) * 8 <= ancho * alto * 3`.

@@ -1,0 +1,54 @@
+Script iniciado en 2026-12-27 15:34:04-06:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="160" LINES="21"]
+[?2004h]0;jonathan@jonathan-Katana-GF66-12UGSOK: ~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[01;32mjonathan@jonathan-Katana-GF66-12UGSOK[00m:[01;34m~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[00m$ [7mqemu-aarch64 ./build/main[27mqemu-aarch64 ./build/main
+[?2004lIngrese la ruta absoluta del archivo BMP: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/imagen.bmp
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 3
+Ingrese el nombre del archivo de salida: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/tmp_neg.bmp
+Archivo negativo gurdado.
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 4
+Ingrese el mensaje a ocultar: Hola mundo desde ARM64
+Ingrese el nombre del archivo de salida: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/tmp_oculta.bmp
+Mensaje ocultado y archivo guardado.
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 5
+Hola mundo desde ARM64
+
+===================MENU====================
+1. Aplicar filtro sepia
+2. Aplicar escala de grises
+3. Aplicar negativo fotografico
+4. Ocultar mensaje en la imagen
+5. Extraer mensaje de la imagen
+6. Salir
+=============================================
+Seleccione una opcion: 6
+Saliendo...
+[?2004h]0;jonathan@jonathan-Katana-GF66-12UGSOK: ~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[01;32mjonathan@jonathan-Katana-GF66-12UGSOK[00m:[01;34m~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2[00m$ exit
+[?2004lexit
+
+Script terminado en 2026-12-27 15:35:49-06:00 [CÓDIGO_SALIDA_ORDEN="0"]

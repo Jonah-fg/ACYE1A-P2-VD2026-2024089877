@@ -1,7 +1,8 @@
-// ============================================================
-// main.s - Menu principal (entregable final)
-// Uso: ./main   (todo se pide por stdin)
-// ============================================================
+.section .bss
+.balign 8
+
+inpath_buf:
+    .skip 512
 
 .section .data
 
@@ -61,11 +62,11 @@ _start:
     ldr x2, =len_prompt_ruta
     bl write_str
 
-    ldr x0, =fname_buf
+    ldr x0, =inpath_buf
     mov x1, #512
     bl leer_linea
 
-    ldr x1, =fname_buf
+    ldr x1, =inpath_buf
     bl inicio_bmp
 
 .Lmenu:
@@ -110,6 +111,10 @@ _start:
     ldr x1, =fname_buf
     str x1, [x0]
 
+    ldr x1, =ruta_bmp
+    ldr x1, [x1]
+    bl inicio_bmp
+
     bl filtro_sepia
 
     ldr x0, =ruta_salida
@@ -133,6 +138,11 @@ _start:
     ldr x1, =fname_buf
     str x1, [x0]
 
+    //recargar original
+    ldr x1, =ruta_bmp
+    ldr x1, [x1]
+    bl inicio_bmp
+
     bl filtro_gris
 
     ldr x0, =ruta_salida
@@ -155,6 +165,11 @@ _start:
     ldr x0, =ruta_salida
     ldr x1, =fname_buf
     str x1, [x0]
+
+    //recargar original
+    ldr x1, =ruta_bmp
+    ldr x1, [x1]
+    bl inicio_bmp
 
     bl filtro_negativo
 

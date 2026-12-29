@@ -1,0 +1,58 @@
+jonathan@jonathan-Katana-GF66-12UGSOK:~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2$ python3 - <<'EOF'
+import struct
+
+w, h_pos = 50, 40
+h_neg = -h_pos   # alto negativo en la cabecera
+
+stride = ((w * 3 + 3) // 4) * 4
+tam_matriz = stride * h_pos
+tam_archivo = 54 + tam_matriz
+
+bf = b'BM' + struct.pack('<IHHI', tam_archivo, 0, 0, 54)
+# Nota: h_neg se empaqueta como entero con signo (i)
+bi = struct.pack('<IiiHHIIiiII',
+                 40, w, h_neg, 1, 24, 0,
+                 tam_matriz, 0, 0, 0, 0)
+
+pix = b''
+for y in range(h_pos):
+    for x in range(w):
+        # Fila 0 (en memoria) roja, fila 39 azul, resto verde/mezcla
+        if y == 0:
+            B, G, R = 0, 0, 255
+        elif y == h_pos - 1:
+            B, G, R = 255, 0, 0
+        else:
+            B, G, R = 0, 128, 128
+        pix += bytes([B, G, R])
+    pix += b'\x00' * (stride - w * 3)
+
+open('img/test_alto_negativo.bmp', 'wb').write(bf + bi + pix)
+
+print("Creado img/test_alto_negativo.bmp")
+print(f"  ancho = {w}, alto en cabecera = {h_neg} (negativo)")
+print(f"  stride = {stride}, padding = {stride - w*3} bytes/fila")
+print(f"  tam_archivo = {tam_archivo}")
+print(f"  bytes de alto en 0x16: {struct.pack('<i', h_neg).hex(' ')}")
+EOF
+Creado img/test_alto_negativo.bmp
+  ancho = 50, alto en cabecera = -40 (negativo)
+  stride = 152, padding = 2 bytes/fila
+  tam_archivo = 6134
+  bytes de alto en 0x16: d8 ff ff ff
+jonathan@jonathan-Katana-GF66-12UGSOK:~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2$ xxd -s 0x00 -l 2  img/test_alto_negativo.bmp   # firma: 42 4d ("BM")
+xxd -s 0x0A -l 4  img/test_alto_negativo.bmp   # offset: 36 00 00 00 (54)
+xxd -s 0x12 -l 4  img/test_alto_negativo.bmp   # ancho:  32 00 00 00 (50)
+xxd -s 0x16 -l 4  img/test_alto_negativo.bmp   # alto:   d8 ff ff ff (-40)
+xxd -s 0x1C -l 2  img/test_alto_negativo.bmp   # bpp:    18 00 (24)
+xxd -s 0x1E -l 4  img/test_alto_negativo.bmp   # comp:   00 00 00 00
+00000000: 424d                                     BM
+0000000a: 3600 0000                                6...
+00000012: 3200 0000                                2...
+00000016: d8ff ffff                                ....
+0000001c: 1800                                     ..
+0000001e: 0000 0000                                ....
+jonathan@jonathan-Katana-GF66-12UGSOK:~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2$ qemu-aarch64 ./build/main
+Ingrese la ruta absoluta del archivo BMP: /home/jonathan/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2/img/test_alto_negativo.bmp
+Error: ancho o alto invalido
+jonathan@jonathan-Katana-GF66-12UGSOK:~/Documentos/ACYE1A-P2-VD2026-2024089877/proyecto2$ 
